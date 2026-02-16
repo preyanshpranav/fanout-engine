@@ -1,0 +1,25 @@
+input:
+  file: samples/employees-100.csv
+  format: csv
+  batchSize: 500  # how many records to buffer before offering to sinks
+
+sinks:
+  - name: rest
+    type: rest
+    rateLimitPerSec: 50
+    queueCapacity: 2000
+
+  - name: grpc
+    type: grpc
+    rateLimitPerSec: 200
+    queueCapacity: 5000
+
+  - name: queue
+    type: queue
+    rateLimitPerSec: 500
+    queueCapacity: 10000
+
+  - name: db
+    type: db
+    rateLimitPerSec: 1000
+    queueCapacity: 20000
